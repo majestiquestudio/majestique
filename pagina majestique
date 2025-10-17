@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majestique - Marketing, Branding y Diseño</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #C084FC 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.9), rgba(168, 85, 247, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 12px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .close:hover {
+            color: #8B5CF6;
+        }
+        
+        .floating-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 10px 20px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #8B5CF6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: #A855F7;
+            transform: translateY(-2px);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- Navegación Flotante -->
+  <nav class="floating-nav"><a href="#inicio" class="nav-link" id="nav-home">Inicio</a> <a href="#servicios" class="nav-link" id="nav-services">Servicios</a> <a href="#portafolio" class="nav-link" id="nav-portfolio">Portafolio</a> <a href="#contacto" class="nav-link" id="nav-contact">Contacto</a>
+  </nav><!-- Hero Section -->
+  <section id="inicio" class="min-h-screen gradient-bg flex items-center justify-center relative overflow-hidden">
+   <div class="absolute inset-0 bg-black opacity-20"></div>
+   <div class="container mx-auto px-6 text-center relative z-10">
+    <h1 id="company-name" class="text-6xl md:text-8xl font-bold text-white mb-4">Majestique</h1>
+    <h2 id="hero-title" class="text-3xl md:text-5xl font-light text-white mb-6">Transformamos tu marca</h2>
+    <p id="hero-subtitle" class="text-xl md:text-2xl text-purple-200 mb-4">Marketing, Branding y Diseño</p>
+    <p id="hero-description" class="text-lg text-purple-100 mb-8 max-w-2xl mx-auto">Creamos experiencias digitales únicas que conectan con tu audiencia y hacen crecer tu negocio</p><button id="cta-button" class="bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-50 transition-all duration-300 hover-lift"> Comenzar Proyecto </button>
+   </div><!-- Elementos decorativos -->
+   <div class="absolute top-20 left-20 w-32 h-32 bg-white opacity-10 rounded-full"></div>
+   <div class="absolute bottom-20 right-20 w-48 h-48 bg-white opacity-5 rounded-full"></div>
+  </section><!-- Servicios -->
+  <section id="servicios" class="py-20 bg-white">
+   <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 id="services-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Nuestros Servicios</h2>
+     <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+     <div class="text-center p-8 rounded-2xl bg-gray-50 hover-lift">
+      <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+      <h3 id="service-1-title" class="text-2xl font-bold text-gray-800 mb-4">Marketing Digital</h3>
+      <p id="service-1-desc" class="text-gray-600">Estrategias digitales efectivas que impulsan tu presencia online y generan resultados medibles</p>
+     </div>
+     <div class="text-center p-8 rounded-2xl bg-gray-50 hover-lift">
+      <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
+       </svg>
+      </div>
+      <h3 id="service-2-title" class="text-2xl font-bold text-gray-800 mb-4">Branding</h3>
+      <p id="service-2-desc" class="text-gray-600">Identidad visual única que refleja la esencia de tu marca y conecta emocionalmente</p>
+     </div>
+     <div class="text-center p-8 rounded-2xl bg-gray-50 hover-lift">
+      <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg>
+      </div>
+      <h3 id="service-3-title" class="text-2xl font-bold text-gray-800 mb-4">Diseño Web</h3>
+      <p id="service-3-desc" class="text-gray-600">Sitios web modernos y funcionales que convierten visitantes en clientes</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Portafolio -->
+  <section id="portafolio" class="py-20 bg-gray-100">
+   <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 id="portfolio-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Nuestro Trabajo</h2>
+     <p id="portfolio-subtitle" class="text-xl text-gray-600 mb-8">Proyectos que transforman marcas</p>
+     <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+    </div><!-- Área para añadir portafolio -->
+    <div class="bg-white rounded-2xl p-8 text-center border-2 border-dashed border-purple-300">
+     <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+     </div>
+     <h3 class="text-2xl font-bold text-gray-800 mb-4">Añade tu Portafolio</h3>
+     <p class="text-gray-600 mb-6">Sube imágenes de tus proyectos para mostrar tu trabajo</p><input type="file" id="portfolio-upload" multiple accept="image/*" class="hidden"> <button onclick="document.getElementById('portfolio-upload').click()" class="bg-purple-600 text-white px-6 py-3 rounded-full hover:bg-purple-700 transition-colors"> Subir Imágenes </button>
+    </div><!-- Grid de portafolio -->
+    <div id="portfolio-grid" class="grid md:grid-cols-3 gap-6 mt-8"></div>
+   </div>
+  </section><!-- Modal para previsualización -->
+  <div id="portfolio-modal" class="modal">
+   <div class="modal-content"><span class="close">×</span> <img id="modal-image" src="" alt="Portfolio Item" class="w-full h-auto rounded-lg">
+    <h3 id="modal-title" class="text-2xl font-bold mt-4 mb-2"></h3>
+    <p id="modal-description" class="text-gray-600"></p>
+   </div>
+  </div><!-- Testimonios -->
+  <section class="py-20 bg-white">
+   <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 id="testimonials-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Lo que dicen nuestros clientes</h2>
+     <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"><!-- Testimonio 1 -->
+     <div class="bg-gray-50 rounded-2xl p-8 relative hover-lift">
+      <div class="absolute -top-4 left-8">
+       <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+       </div>
+      </div>
+      <div class="mb-6">
+       <div class="flex text-purple-500 mb-4">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+       </div>
+       <p id="testimonial-1-text" class="text-gray-700 text-lg italic mb-6">"Majestique transformó completamente nuestra presencia digital. Su enfoque estratégico y creatividad excepcional nos ayudaron a aumentar nuestras ventas en un 300%. Recomiendo totalmente sus servicios."</p>
+      </div>
+      <div class="flex items-center">
+       <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+        M
+       </div>
+       <div>
+        <h4 id="testimonial-1-author" class="font-bold text-gray-800">María González</h4>
+        <p id="testimonial-1-company" class="text-gray-600 text-sm">CEO, TechStart</p>
+       </div>
+      </div>
+     </div><!-- Testimonio 2 -->
+     <div class="bg-gray-50 rounded-2xl p-8 relative hover-lift">
+      <div class="absolute -top-4 left-8">
+       <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+       </div>
+      </div>
+      <div class="mb-6">
+       <div class="flex text-purple-500 mb-4">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+       </div>
+       <p id="testimonial-2-text" class="text-gray-700 text-lg italic mb-6">"El mejor equipo de marketing con el que hemos trabajado. Su profesionalismo, creatividad y resultados superaron todas nuestras expectativas. Definitivamente volveremos a trabajar con ellos."</p>
+      </div>
+      <div class="flex items-center">
+       <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+        C
+       </div>
+       <div>
+        <h4 id="testimonial-2-author" class="font-bold text-gray-800">Carlos Ruiz</h4>
+        <p id="testimonial-2-company" class="text-gray-600 text-sm">Director, InnovaLab</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Blog/Recursos -->
+  <section class="py-20 bg-gray-100">
+   <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 id="blog-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Últimas Noticias</h2>
+     <p id="blog-subtitle" class="text-xl text-gray-600">Insights y tendencias del marketing digital</p>
+     <div class="w-24 h-1 bg-purple-600 mx-auto mt-6"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8"><!-- Artículo 1 -->
+     <article class="bg-white rounded-2xl overflow-hidden hover-lift">
+      <div class="h-48 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center">
+       <svg class="w-16 h-16 text-white opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-purple-600 font-semibold mb-2">
+        Marketing Digital
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3">Tendencias de Marketing Digital 2024</h3>
+       <p class="text-gray-600 mb-4">Descubre las estrategias que dominarán el marketing digital este año y cómo implementarlas en tu negocio.</p><a href="#" class="text-purple-600 font-semibold hover:text-purple-700 transition-colors">Leer más →</a>
+      </div>
+     </article><!-- Artículo 2 -->
+     <article class="bg-white rounded-2xl overflow-hidden hover-lift">
+      <div class="h-48 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center">
+       <svg class="w-16 h-16 text-white opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-purple-600 font-semibold mb-2">
+        Branding
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3">Cómo Crear una Identidad Visual Memorable</h3>
+       <p class="text-gray-600 mb-4">Los elementos clave para desarrollar una identidad visual que conecte con tu audiencia y destaque en el mercado.</p><a href="#" class="text-purple-600 font-semibold hover:text-purple-700 transition-colors">Leer más →</a>
+      </div>
+     </article><!-- Artículo 3 -->
+     <article class="bg-white rounded-2xl overflow-hidden hover-lift">
+      <div class="h-48 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center">
+       <svg class="w-16 h-16 text-white opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <div class="text-sm text-purple-600 font-semibold mb-2">
+        Diseño Web
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 mb-3">UX/UI: Diseñando Experiencias que Convierten</h3>
+       <p class="text-gray-600 mb-4">Principios fundamentales del diseño UX/UI para crear sitios web que no solo se ven bien, sino que convierten.</p><a href="#" class="text-purple-600 font-semibold hover:text-purple-700 transition-colors">Leer más →</a>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section><!-- Contacto -->
+  <section id="contacto" class="py-20 gradient-bg">
+   <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-white mb-4">¿Listo para comenzar?</h2>
+     <p id="contact-subtitle" class="text-xl text-purple-200">Cuéntanos sobre tu proyecto y hagámoslo realidad</p>
+    </div>
+    <div class="max-w-2xl mx-auto">
+     <form id="contact-form" class="glass-effect rounded-2xl p-8">
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+       <div><label for="name" class="block text-white mb-2 font-semibold">Nombre</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-purple-200 border border-white border-opacity-30 focus:outline-none focus:border-white">
+       </div>
+       <div><label for="email" class="block text-white mb-2 font-semibold">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-purple-200 border border-white border-opacity-30 focus:outline-none focus:border-white">
+       </div>
+      </div>
+      <div class="mb-6"><label for="company" class="block text-white mb-2 font-semibold">Empresa</label> <input type="text" id="company" name="company" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-purple-200 border border-white border-opacity-30 focus:outline-none focus:border-white">
+      </div>
+      <div class="mb-6"><label for="service" class="block text-white mb-2 font-semibold">Servicio de Interés</label> <select id="service" name="service" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white border border-white border-opacity-30 focus:outline-none focus:border-white"> <option value="">Selecciona un servicio</option> <option value="marketing">Marketing Digital</option> <option value="branding">Branding</option> <option value="web">Diseño Web</option> <option value="integral">Proyecto Integral</option> </select>
+      </div>
+      <div class="mb-6"><label for="message" class="block text-white mb-2 font-semibold">Mensaje</label> <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 text-white placeholder-purple-200 border border-white border-opacity-30 focus:outline-none focus:border-white resize-none"></textarea>
+      </div><button type="submit" class="w-full bg-white text-purple-600 py-4 rounded-lg font-bold text-lg hover:bg-purple-50 transition-colors"> Enviar Mensaje </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+     <div>
+      <h3 class="text-2xl font-bold mb-4 text-purple-400">Majestique</h3>
+      <p class="text-gray-400">Transformamos marcas a través del marketing, branding y diseño estratégico.</p>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Contacto</h4>
+      <p class="text-gray-400 mb-2">📧 info@majestiquestudio.lat</p>
+      <p class="text-gray-400">📱 +1 (555) 123-4567</p>
+     </div>
+     <div>
+      <h4 class="text-lg font-semibold mb-4">Síguenos</h4>
+      <div class="flex space-x-4"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg></a> <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg></a> <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center">
+     <p id="footer-text" class="text-gray-400">© 2024 Majestique Studio. Todos los derechos reservados.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Configuración por defecto
+        const defaultConfig = {
+            company_name: "Majestique",
+            hero_title: "Transformamos tu marca",
+            hero_subtitle: "Marketing, Branding y Diseño",
+            hero_description: "Creamos experiencias digitales únicas que conectan con tu audiencia y hacen crecer tu negocio",
+            cta_button: "Comenzar Proyecto",
+            about_title: "Sobre Majestique",
+            about_subtitle: "Expertos en transformación digital",
+            about_description: "Somos una agencia creativa especializada en marketing digital, branding y diseño web. Con más de 5 años de experiencia, hemos ayudado a más de 150 empresas a transformar su presencia digital y alcanzar sus objetivos de negocio.",
+            stat_1_number: "150+",
+            stat_1_label: "Proyectos Completados",
+            stat_2_number: "98%",
+            stat_2_label: "Clientes Satisfechos",
+            stat_3_number: "5+",
+            stat_3_label: "Años de Experiencia",
+            services_title: "Nuestros Servicios",
+            service_1_title: "Marketing Digital",
+            service_1_desc: "Estrategias digitales efectivas que impulsan tu presencia online y generan resultados medibles",
+            service_2_title: "Branding",
+            service_2_desc: "Identidad visual única que refleja la esencia de tu marca y conecta emocionalmente",
+            service_3_title: "Diseño Web",
+            service_3_desc: "Sitios web modernos y funcionales que convierten visitantes en clientes",
+            process_title: "Nuestro Proceso",
+            process_subtitle: "Cómo trabajamos contigo para lograr resultados excepcionales",
+            step_1_title: "Descubrimiento",
+            step_1_desc: "Entendemos tu negocio, objetivos y audiencia para crear una base sólida",
+            step_2_title: "Estrategia",
+            step_2_desc: "Desarrollamos la estrategia perfecta basada en datos y mejores prácticas",
+            step_3_title: "Ejecución",
+            step_3_desc: "Implementamos con precisión cada elemento de la estrategia",
+            step_4_title: "Optimización",
+            step_4_desc: "Mejoramos continuamente basándonos en resultados y feedback",
+            portfolio_title: "Nuestro Trabajo",
+            portfolio_subtitle: "Proyectos que transforman marcas",
+            testimonials_title: "Lo que dicen nuestros clientes",
+            testimonial_1_text: "Majestique transformó completamente nuestra presencia digital. Su enfoque estratégico y creatividad excepcional nos ayudaron a aumentar nuestras ventas en un 300%. Recomiendo totalmente sus servicios.",
+            testimonial_1_author: "María González",
+            testimonial_1_company: "CEO, TechStart",
+            testimonial_2_text: "El mejor equipo de marketing con el que hemos trabajado. Su profesionalismo, creatividad y resultados superaron todas nuestras expectativas. Definitivamente volveremos a trabajar con ellos.",
+            testimonial_2_author: "Carlos Ruiz",
+            testimonial_2_company: "Director, InnovaLab",
+            blog_title: "Últimas Noticias",
+            blog_subtitle: "Insights y tendencias del marketing digital",
+            contact_title: "¿Listo para comenzar?",
+            contact_subtitle: "Cuéntanos sobre tu proyecto y hagámoslo realidad",
+            footer_text: "© 2024 Majestique Studio. Todos los derechos reservados.",
+            primary_color: "#8B5CF6",
+            secondary_color: "#A855F7",
+            accent_color: "#C084FC",
+            background_color: "#FFFFFF",
+            text_color: "#1F2937"
+        };
+
+        // Función de renderizado
+        async function render(config) {
+            // Actualizar textos
+            document.getElementById('company-name').textContent = config.company_name || defaultConfig.company_name;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('hero-description').textContent = config.hero_description || defaultConfig.hero_description;
+            document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+            
+            // Sección Sobre Nosotros
+            document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+            document.getElementById('about-subtitle').textContent = config.about_subtitle || defaultConfig.about_subtitle;
+            document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+            
+            // Estadísticas
+            document.getElementById('stat-1-number').textContent = config.stat_1_number || defaultConfig.stat_1_number;
+            document.getElementById('stat-1-label').textContent = config.stat_1_label || defaultConfig.stat_1_label;
+            document.getElementById('stat-2-number').textContent = config.stat_2_number || defaultConfig.stat_2_number;
+            document.getElementById('stat-2-label').textContent = config.stat_2_label || defaultConfig.stat_2_label;
+            document.getElementById('stat-3-number').textContent = config.stat_3_number || defaultConfig.stat_3_number;
+            document.getElementById('stat-3-label').textContent = config.stat_3_label || defaultConfig.stat_3_label;
+            
+            // Servicios
+            document.getElementById('services-title').textContent = config.services_title || defaultConfig.services_title;
+            document.getElementById('service-1-title').textContent = config.service_1_title || defaultConfig.service_1_title;
+            document.getElementById('service-1-desc').textContent = config.service_1_desc || defaultConfig.service_1_desc;
+            document.getElementById('service-2-title').textContent = config.service_2_title || defaultConfig.service_2_title;
+            document.getElementById('service-2-desc').textContent = config.service_2_desc || defaultConfig.service_2_desc;
+            document.getElementById('service-3-title').textContent = config.service_3_title || defaultConfig.service_3_title;
+            document.getElementById('service-3-desc').textContent = config.service_3_desc || defaultConfig.service_3_desc;
+            
+            // Proceso
+            document.getElementById('process-title').textContent = config.process_title || defaultConfig.process_title;
+            document.getElementById('process-subtitle').textContent = config.process_subtitle || defaultConfig.process_subtitle;
+            document.getElementById('step-1-title').textContent = config.step_1_title || defaultConfig.step_1_title;
+            document.getElementById('step-1-desc').textContent = config.step_1_desc || defaultConfig.step_1_desc;
+            document.getElementById('step-2-title').textContent = config.step_2_title || defaultConfig.step_2_title;
+            document.getElementById('step-2-desc').textContent = config.step_2_desc || defaultConfig.step_2_desc;
+            document.getElementById('step-3-title').textContent = config.step_3_title || defaultConfig.step_3_title;
+            document.getElementById('step-3-desc').textContent = config.step_3_desc || defaultConfig.step_3_desc;
+            document.getElementById('step-4-title').textContent = config.step_4_title || defaultConfig.step_4_title;
+            document.getElementById('step-4-desc').textContent = config.step_4_desc || defaultConfig.step_4_desc;
+            
+            // Portafolio
+            document.getElementById('portfolio-title').textContent = config.portfolio_title || defaultConfig.portfolio_title;
+            document.getElementById('portfolio-subtitle').textContent = config.portfolio_subtitle || defaultConfig.portfolio_subtitle;
+            
+            // Testimonios
+            document.getElementById('testimonials-title').textContent = config.testimonials_title || defaultConfig.testimonials_title;
+            document.getElementById('testimonial-1-text').textContent = config.testimonial_1_text || defaultConfig.testimonial_1_text;
+            document.getElementById('testimonial-1-author').textContent = config.testimonial_1_author || defaultConfig.testimonial_1_author;
+            document.getElementById('testimonial-1-company').textContent = config.testimonial_1_company || defaultConfig.testimonial_1_company;
+            document.getElementById('testimonial-2-text').textContent = config.testimonial_2_text || defaultConfig.testimonial_2_text;
+            document.getElementById('testimonial-2-author').textContent = config.testimonial_2_author || defaultConfig.testimonial_2_author;
+            document.getElementById('testimonial-2-company').textContent = config.testimonial_2_company || defaultConfig.testimonial_2_company;
+            
+            // Blog
+            document.getElementById('blog-title').textContent = config.blog_title || defaultConfig.blog_title;
+            document.getElementById('blog-subtitle').textContent = config.blog_subtitle || defaultConfig.blog_subtitle;
+            
+            // Contacto
+            document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+            document.getElementById('contact-subtitle').textContent = config.contact_subtitle || defaultConfig.contact_subtitle;
+            
+            // Footer
+            document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+            // Aplicar colores
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            
+            // Actualizar gradiente principal
+            const heroSection = document.querySelector('#inicio');
+            heroSection.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 50%, ${accentColor} 100%)`;
+            
+            // Actualizar elementos con color primario
+            const primaryElements = document.querySelectorAll('.bg-purple-600, .text-purple-600');
+            primaryElements.forEach(el => {
+                if (el.classList.contains('bg-purple-600')) {
+                    el.style.backgroundColor = primaryColor;
+                }
+                if (el.classList.contains('text-purple-600')) {
+                    el.style.color = primaryColor;
+                }
+            });
+            
+            // Actualizar iconos sociales
+            const socialIcons = document.querySelectorAll('.social-icon');
+            socialIcons.forEach(icon => {
+                icon.style.backgroundColor = primaryColor;
+            });
+        }
+
+        // Mapear capacidades
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            config.primary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        // Mapear valores del panel de edición
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["company_name", config.company_name || defaultConfig.company_name],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["hero_description", config.hero_description || defaultConfig.hero_description],
+                ["cta_button", config.cta_button || defaultConfig.cta_button],
+                ["about_title", config.about_title || defaultConfig.about_title],
+                ["about_subtitle", config.about_subtitle || defaultConfig.about_subtitle],
+                ["about_description", config.about_description || defaultConfig.about_description],
+                ["stat_1_number", config.stat_1_number || defaultConfig.stat_1_number],
+                ["stat_1_label", config.stat_1_label || defaultConfig.stat_1_label],
+                ["stat_2_number", config.stat_2_number || defaultConfig.stat_2_number],
+                ["stat_2_label", config.stat_2_label || defaultConfig.stat_2_label],
+                ["stat_3_number", config.stat_3_number || defaultConfig.stat_3_number],
+                ["stat_3_label", config.stat_3_label || defaultConfig.stat_3_label],
+                ["services_title", config.services_title || defaultConfig.services_title],
+                ["service_1_title", config.service_1_title || defaultConfig.service_1_title],
+                ["service_1_desc", config.service_1_desc || defaultConfig.service_1_desc],
+                ["service_2_title", config.service_2_title || defaultConfig.service_2_title],
+                ["service_2_desc", config.service_2_desc || defaultConfig.service_2_desc],
+                ["service_3_title", config.service_3_title || defaultConfig.service_3_title],
+                ["service_3_desc", config.service_3_desc || defaultConfig.service_3_desc],
+                ["process_title", config.process_title || defaultConfig.process_title],
+                ["process_subtitle", config.process_subtitle || defaultConfig.process_subtitle],
+                ["step_1_title", config.step_1_title || defaultConfig.step_1_title],
+                ["step_1_desc", config.step_1_desc || defaultConfig.step_1_desc],
+                ["step_2_title", config.step_2_title || defaultConfig.step_2_title],
+                ["step_2_desc", config.step_2_desc || defaultConfig.step_2_desc],
+                ["step_3_title", config.step_3_title || defaultConfig.step_3_title],
+                ["step_3_desc", config.step_3_desc || defaultConfig.step_3_desc],
+                ["step_4_title", config.step_4_title || defaultConfig.step_4_title],
+                ["step_4_desc", config.step_4_desc || defaultConfig.step_4_desc],
+                ["portfolio_title", config.portfolio_title || defaultConfig.portfolio_title],
+                ["portfolio_subtitle", config.portfolio_subtitle || defaultConfig.portfolio_subtitle],
+                ["testimonials_title", config.testimonials_title || defaultConfig.testimonials_title],
+                ["testimonial_1_text", config.testimonial_1_text || defaultConfig.testimonial_1_text],
+                ["testimonial_1_author", config.testimonial_1_author || defaultConfig.testimonial_1_author],
+                ["testimonial_1_company", config.testimonial_1_company || defaultConfig.testimonial_1_company],
+                ["testimonial_2_text", config.testimonial_2_text || defaultConfig.testimonial_2_text],
+                ["testimonial_2_author", config.testimonial_2_author || defaultConfig.testimonial_2_author],
+                ["testimonial_2_company", config.testimonial_2_company || defaultConfig.testimonial_2_company],
+                ["blog_title", config.blog_title || defaultConfig.blog_title],
+                ["blog_subtitle", config.blog_subtitle || defaultConfig.blog_subtitle],
+                ["contact_title", config.contact_title || defaultConfig.contact_title],
+                ["contact_subtitle", config.contact_subtitle || defaultConfig.contact_subtitle],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        // Inicializar SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                render,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Manejo del portafolio
+        const portfolioUpload = document.getElementById('portfolio-upload');
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const modal = document.getElementById('portfolio-modal');
+        const modalImage = document.getElementById('modal-image');
+        const closeModal = document.querySelector('.close');
+
+        portfolioUpload.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            
+            files.forEach((file, index) => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const portfolioItem = document.createElement('div');
+                        portfolioItem.className = 'portfolio-item';
+                        portfolioItem.innerHTML = `
+                            <img src="${e.target.result}" alt="Portfolio ${index + 1}" class="w-full h-64 object-cover">
+                            <div class="portfolio-overlay">
+                                <span>Ver Proyecto</span>
+                            </div>
+                        `;
+                        
+                        portfolioItem.addEventListener('click', function() {
+                            modalImage.src = e.target.result;
+                            modal.style.display = 'block';
+                        });
+                        
+                        portfolioGrid.appendChild(portfolioItem);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        // Cerrar modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Formulario de contacto
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Crear enlace mailto
+            const subject = encodeURIComponent(`Nuevo contacto de ${data.name} - ${data.service || 'Consulta general'}`);
+            const body = encodeURIComponent(`
+Nombre: ${data.name}
+Email: ${data.email}
+Empresa: ${data.company || 'No especificada'}
+Servicio: ${data.service || 'No especificado'}
+
+Mensaje:
+${data.message}
+            `);
+            
+            const mailtoLink = `mailto:info@majestiquestudio.lat?subject=${subject}&body=${body}`;
+            
+            // Abrir cliente de correo
+            window.open(mailtoLink, '_blank');
+            
+            // Mostrar mensaje de confirmación
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = '¡Mensaje Enviado!';
+            button.style.backgroundColor = '#10B981';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.backgroundColor = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // Renderizado inicial
+        render(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98fcd6e7732b8bbf',t:'MTc2MDY3MzEwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
